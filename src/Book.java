@@ -1,8 +1,11 @@
+import java.io.Serializable;
+
 /**
  * Модель даних - клас Book
  * Представляє книгу з усіма необхідними полями
  */
-public class Book {
+public class Book implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String title;           // Назва
     private String author;          // Автор
     private String publisher;        // Видавництво

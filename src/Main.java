@@ -106,6 +106,125 @@ public class Main {
                     controller.showAllBooks();
                     break;
 
+                case "6":
+                    System.out.print("Введіть шлях та ім'я файлу для збереження (наприклад, books.dat): ");
+                    try {
+                        String savePath = scanner.nextLine().trim();
+                        if (savePath.isEmpty()) {
+                            view.displayError("Шлях до файлу не може бути порожнім.");
+                        } else {
+                            controller.saveBooksToFile(savePath);
+                        }
+                    } catch (Exception e) {
+                        view.displayError("Помилка: " + e.getMessage());
+                    }
+                    break;
+
+                case "7":
+                    System.out.print("Введіть шлях та ім'я файлу для завантаження (наприклад, books.dat): ");
+                    try {
+                        String loadPath = scanner.nextLine().trim();
+                        if (loadPath.isEmpty()) {
+                            view.displayError("Шлях до файлу не може бути порожнім.");
+                        } else {
+                            controller.loadBooksFromFile(loadPath);
+                        }
+                    } catch (Exception e) {
+                        view.displayError("Помилка: " + e.getMessage());
+                    }
+                    break;
+
+                case "8":
+                    System.out.print("Введіть шлях до файлу для пошуку рядка з максимальною кількістю слів: ");
+                    try {
+                        String filePath = scanner.nextLine().trim();
+                        if (filePath.isEmpty()) {
+                            view.displayError("Шлях до файлу не може бути порожнім.");
+                        } else {
+                            MaxWordsFinder finder = new MaxWordsFinder();
+                            String maxLine = finder.findMaxWordsLine(filePath);
+                            if (maxLine != null) {
+                                int wordCount = maxLine.trim().split("\\s+").length;
+                                view.displayMessage("Рядок з максимальною кількістю слів (" + wordCount + " слів):");
+                                view.displayMessage(maxLine);
+                            } else {
+                                view.displayError("Не вдалося знайти рядок або файл порожній.");
+                            }
+                        }
+                    } catch (Exception e) {
+                        view.displayError("Помилка: " + e.getMessage());
+                    }
+                    break;
+
+                case "9":
+                    System.out.print("Введіть шлях до файлу для шифрування: ");
+                    try {
+                        String inputPath = scanner.nextLine().trim();
+                        System.out.print("Введіть шлях для збереження зашифрованого файлу: ");
+                        String outputPath = scanner.nextLine().trim();
+                        System.out.print("Введіть ключовий символ для шифрування: ");
+                        String keyInput = scanner.nextLine().trim();
+                        if (keyInput.isEmpty() || inputPath.isEmpty() || outputPath.isEmpty()) {
+                            view.displayError("Всі поля повинні бути заповнені.");
+                        } else {
+                            char keyChar = keyInput.charAt(0);
+                            EncryptionFilter encryptor = new EncryptionFilter(keyChar);
+                            if (encryptor.encryptFile(inputPath, outputPath)) {
+                                view.displayMessage("Файл успішно зашифровано: " + outputPath);
+                            } else {
+                                view.displayError("Не вдалося зашифрувати файл.");
+                            }
+                        }
+                    } catch (Exception e) {
+                        view.displayError("Помилка: " + e.getMessage());
+                    }
+                    break;
+
+                case "10":
+                    System.out.print("Введіть шлях до зашифрованого файлу: ");
+                    try {
+                        String inputPath = scanner.nextLine().trim();
+                        System.out.print("Введіть шлях для збереження розшифрованого файлу: ");
+                        String outputPath = scanner.nextLine().trim();
+                        System.out.print("Введіть ключовий символ для дешифрування: ");
+                        String keyInput = scanner.nextLine().trim();
+                        if (keyInput.isEmpty() || inputPath.isEmpty() || outputPath.isEmpty()) {
+                            view.displayError("Всі поля повинні бути заповнені.");
+                        } else {
+                            char keyChar = keyInput.charAt(0);
+                            EncryptionFilter decryptor = new EncryptionFilter(keyChar);
+                            if (decryptor.decryptFile(inputPath, outputPath)) {
+                                view.displayMessage("Файл успішно розшифровано: " + outputPath);
+                            } else {
+                                view.displayError("Не вдалося розшифрувати файл.");
+                            }
+                        }
+                    } catch (Exception e) {
+                        view.displayError("Помилка: " + e.getMessage());
+                    }
+                    break;
+
+                case "11":
+                    System.out.print("Введіть URL веб-сторінки для аналізу тегів: ");
+                    try {
+                        String url = scanner.nextLine().trim();
+                        if (url.isEmpty()) {
+                            view.displayError("URL не може бути порожнім.");
+                        } else {
+                            HtmlTagCounter counter = new HtmlTagCounter();
+                            var tagCount = counter.countTags(url);
+                            if (tagCount != null && !tagCount.isEmpty()) {
+                                counter.printSortedByTag(tagCount);
+                                counter.printSortedByFrequency(tagCount);
+                            } else {
+                                view.displayError("Не вдалося завантажити сторінку або теги не знайдено.");
+                            }
+                        }
+                    } catch (Exception e) {
+                        view.displayError("Помилка: " + e.getMessage());
+                    }
+                    break;
+
                 case "0":
                     running = false;
                     System.out.println("До побачення!");

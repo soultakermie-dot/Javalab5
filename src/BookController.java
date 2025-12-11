@@ -8,10 +8,12 @@ import java.util.List;
 public class BookController {
     private Book[] books;
     private BookView view;
+    private BookFileManager fileManager;
 
     public BookController(Book[] books, BookView view) {
         this.books = books;
         this.view = view;
+        this.fileManager = new BookFileManager();
     }
 
     /**
@@ -91,6 +93,41 @@ public class BookController {
 
     public Book[] getBooks() {
         return books;
+    }
+    
+    /**
+     * Зберігає книги у файл
+     * @param filePath шлях до файлу
+     */
+    public void saveBooksToFile(String filePath) {
+        if (fileManager.saveBooksToFile(books, filePath)) {
+            view.displayMessage("Книги успішно збережено у файл: " + filePath);
+        } else {
+            view.displayError("Не вдалося зберегти книги у файл.");
+        }
+    }
+    
+    /**
+     * Завантажує книги з файлу
+     * @param filePath шлях до файлу
+     */
+    public void loadBooksFromFile(String filePath) {
+        Book[] loadedBooks = fileManager.loadBooksFromFile(filePath);
+        if (loadedBooks != null) {
+            this.books = loadedBooks;
+            view.displayMessage("Книги успішно завантажено з файлу: " + filePath);
+            view.displayMessage("Завантажено " + loadedBooks.length + " книг(и).");
+        } else {
+            view.displayError("Не вдалося завантажити книги з файлу.");
+        }
+    }
+    
+    /**
+     * Встановлює новий масив книг
+     * @param books новий масив книг
+     */
+    public void setBooks(Book[] books) {
+        this.books = books;
     }
 }
 
